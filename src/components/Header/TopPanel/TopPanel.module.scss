@@ -1,0 +1,41 @@
+$margin-def: 2em;
+
+.nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: $margin-def;
+    margin-top: $margin-def;
+    margin-left: $margin-def;
+
+}
+
+.floatingRight {
+    display: flex; 
+    flex-direction: row;
+    justify-content: center;
+    align-items: self-end;
+}
+
+.navItem {
+    position: relative;
+    padding: 0 24px;
+    color: #f8fafc;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+    &:hover,
+    &:global(.active) {
+      color: #38bdf8;
+    }
+}
+
+.mainTitle {
+    font-size: 50px;
+    font-weight: 750;
+    text-decoration: none;
+    text-shadow:  -2px -1px #f25b50, 2px 1px black; 
+    color: white;
+}

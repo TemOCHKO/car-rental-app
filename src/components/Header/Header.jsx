@@ -1,8 +1,13 @@
 import React, { useState, useRef, useCallback, useEffect } from "react";
 import { Slider } from './Slider/Slider';
+import { TopPanel } from './TopPanel/TopPanel';
 
 export function Header() {
     return (
-        <Slider />
+        <div>
+            <TopPanel />
+            <Slider />
+        </div>
+    
     );
 }
