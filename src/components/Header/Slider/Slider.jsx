@@ -41,8 +41,8 @@ export function Slider() {
             if (!slide) return;
             gsap.to(slide, {
                 flex: 4, 
-                duration: 2.5, 
-                ease: "elastic.out(1, 0.3)"
+                duration: 2, 
+                // ease: "elastic.out(1, 0.3)"
             });
             setCurrentSlide(index);
         });

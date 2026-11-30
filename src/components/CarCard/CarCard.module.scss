@@ -1,0 +1,116 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  text-align: left;
+  color: #1f2937;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+  }
+}
+
+.imageWrapper {
+  width: 100%;
+  height: 185px;
+  flex-shrink: 0; 
+  background-color: #f8fafc;
+  overflow: hidden;
+}
+
+.carImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.body {
+  flex: 1; 
+  padding: 16px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.carName {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #163a70;
+}
+
+.carYear {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+.cancellation {
+  margin: 6px 0;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: #9ca3af;
+
+  .check {
+    color: #22c55e;
+    font-weight: 600;
+  }
+}
+
+.specs {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0 14px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.85rem;
+  color: #4b5563;
+  white-space: nowrap;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto; 
+  padding-top: 10px;
+}
+
+.price {
+  white-space: nowrap;
+
+  strong {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #163a70;
+  }
+
+  span {
+    font-size: 0.82rem;
+    color: #9ca3af;
+  }
+}
+
+.rentBtn {
+  background-color: #0b2c5f;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 3px;
+  white-space: nowrap; 
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: #d92b2b;
+  }
+}

@@ -5,7 +5,7 @@ export function TopPanel() {
     return (
         <nav className={styles.nav}>
             <NavLink to="/" className={styles.mainTitle}>
-                And Rent Them All
+                RentIt
             </NavLink>
             <div className={styles.floatingRight}>
                 <Link to="/cars" className={styles.navItem}>Autopark</Link>
