@@ -1,162 +1,160 @@
-const NHTSA = "https://vpic.nhtsa.dot.gov/api/vehicles";
-const WIKI = "https://en.wikipedia.org/w/api.php";
+const API_URL = 'http://localhost:3001';
+const FALLBACK_CAR_IMAGE =
+  'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/No_image_available.svg/600px-No_image_available.svg.png';
 
-const MAKES = [
-  "Toyota", "Honda", "Ford", "Volkswagen", "Hyundai", "Kia", "Nissan",
-  "Mazda", "Skoda", "Renault", "Peugeot", "Opel", "Chevrolet", "Subaru",
-  "Volvo", "Mitsubishi", "Suzuki", "Citroen", "Seat", "BMW", "Audi", "Mercedes-Benz",
-];
+const pageCache = new Map();
+const imageCache = new Map();
 
-const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
-const shuffle = (arr) => {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-};
-const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-
-// Description must look like a car, otherwise we reject the article (buildings, people, etc.)
-const CAR_RE = /\b(car|suv|crossover|sedan|saloon|hatchback|pickup|truck|minivan|mpv|wagon|estate|coupe|convertible|roadster|automobile|vehicle)s?\b/i;
-
-const TYPE_RULES = [
-  ["SUV", /suv|crossover|sport utility/i],
-  ["Pickup", /pickup|truck/i],
-  ["Minivan", /minivan|mpv|people carrier/i],
-  ["Wagon", /wagon|estate/i],
-  ["Hatchback", /hatchback/i],
-  ["Convertible", /convertible|roadster/i],
-  ["Coupe", /coupe|coupé/i],
-  ["Sedan", /sedan|saloon/i],
-];
-const detectType = (desc) => TYPE_RULES.find(([, re]) => re.test(desc))?.[0] ?? "Car";
-
-// ---------- NHTSA ----------
-async function getModels(make, year) {
-  const res = await fetch(
-    `${NHTSA}/GetModelsForMakeYear/make/${encodeURIComponent(make)}/modelyear/${year}?format=json`
-  );
-  if (!res.ok) throw new Error(`NHTSA HTTP ${res.status}`);
-  return (await res.json()).Results.map((r) => r.Model_Name);
+function optimizeWikiThumb(url) {
+  if (!url) return FALLBACK_CAR_IMAGE;
+  return url.replace(/\/640px-/, '/500px-');
 }
 
-// ---------- Wikipedia (validated) ----------
-async function findWikiCar(make, model) {
-  const params = new URLSearchParams({
-    action: "query",
-    format: "json",
-    origin: "*",
-    generator: "search",
-    gsrsearch: `${make} ${model} car`,
-    gsrlimit: "3",
-    prop: "pageimages|description",
-    piprop: "thumbnail",
-    pithumbsize: "400",
-  });
+async function resolveWikiImage(car) {
+  //if (car.image) 
+  //  return;
+  if (imageCache.has(car.id))
+     return imageCache.get(car.id);
 
-  try {
-    const res = await fetch(`${WIKI}?${params}`);
-    const data = await res.json();
-    const pages = Object.values(data.query?.pages ?? {}).sort((a, b) => a.index - b.index);
+  const baseTitle = car.wikiTitle || `${car.make}_${car.model}`.replace(/\s+/g, '_');
+  const fallbackTitle = `${car.make}_${car.model.split(' ')[0]}`.replace(/\s+/g, '_');
+  const candidates = baseTitle === fallbackTitle ? [baseTitle] : [baseTitle, fallbackTitle];
 
-    const makeKey = norm(make);
-    const modelKey = norm(model.split(" ")[0]);
-
-    const page = pages.find((p) => {
-      const title = norm(p.title);
-      return (
-        p.thumbnail?.source &&
-        p.description && CAR_RE.test(p.description) &&
-        title.includes(makeKey) &&
-        title.includes(modelKey)
+  for (const title of candidates) {
+    try {
+      const res = await fetch(
+        `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`
       );
-    });
-    if (!page) return null;
+      if (!res.ok) continue;
 
-    return { image: page.thumbnail.source, type: detectType(page.description) };
-  } catch {
-    return null;
-  }
-}
+      const data = await res.json();
+      const rawUrl = data.thumbnail?.source || data.originalimage?.source;
 
-// ---------- Cache ----------
-const CACHE_KEY = "carPool_v1";
-const loadPool = () => {
-  try { return JSON.parse(localStorage.getItem(CACHE_KEY)) ?? {}; } catch { return {}; }
-};
-const savePool = (pool) => {
-  try { localStorage.setItem(CACHE_KEY, JSON.stringify(pool)); } catch {}
-};
+      if (rawUrl) {
+        const fastUrl = optimizeWikiThumb(rawUrl);
+        imageCache.set(car.id, fastUrl);
 
-// One round: everything runs in parallel
-async function fetchBatch(pool, size = 20) {
-  const makes = shuffle(MAKES).slice(0, 8);
-  const lists = await Promise.all(
-    makes.map(async (make) => {
-      const year = 2015 + Math.floor(Math.random() * 10);
-      try {
-        return (await getModels(make, year)).map((model) => ({ make, model, year }));
-      } catch {
-        return [];
+        fetch(`${API_URL}/cars/${car.id}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ image: fastUrl }),
+        }).catch(() => {});
+
+        return fastUrl;
       }
-    })
-  );
-
-  const candidates = shuffle(lists.flat())
-    .filter((c) => !pool[`${c.make} ${c.model}`])
-    .slice(0, size);
-
-  const results = await Promise.all(
-    candidates.map(async (c) => {
-      const info = await findWikiCar(c.make, c.model);
-      return info ? { name: `${c.make} ${c.model}`, year: c.year, ...info } : null;
-    })
-  );
-
-  for (const car of results.filter(Boolean)) pool[car.name] = car;
-}
-
-export async function getRandomCars(count = 6, type = null) {
-  const pool = loadPool();
-  const matching = () => Object.values(pool).filter((c) => !type || c.type === type);
-
-  let rounds = 0;
-  while (matching().length < count && rounds++ < 4) {
-    await fetchBatch(pool);
-    savePool(pool);
+    } catch {
+      // try next candidate
+    }
   }
 
-  return shuffle(matching())
-    .slice(0, count)
-    .map((c) => ({ ...c, pricePerDay: 30 + Math.floor(Math.random() * 70) })); // mock price
+  imageCache.set(car.id, FALLBACK_CAR_IMAGE);
+  return FALLBACK_CAR_IMAGE;
 }
 
-const GOOGLE_API_KEY = import.meta.env.VITE_GOOGLE_API_KEY;
-const GOOGLE_CX = import.meta.env.VITE_GOOGLE_CX;
+export async function getCars({ page = 1, count = 6, category = 'all' } = {}) {
+  const cacheKey = `${page}:${count}:${category}`;
+  if (pageCache.has(cacheKey)) {
+    return pageCache.get(cacheKey);
+  }
 
-export async function getGoogleImages(query, count = 7) {
   const params = new URLSearchParams({
-    key: GOOGLE_API_KEY,
-    cx: GOOGLE_CX,
-    q: query,
-    searchType: "image",
-    num: Math.min(count, 7),
-    imgType: "photo",
+    _page: String(page),
+    _per_page: String(count),
   });
 
-  const res = await fetch(`https://www.googleapis.com/customsearch/v1?${params}`);
-  if (!res.ok) {
-     throw new Error(`Google Search HTTP ${res.status}`);
+  if (category && category !== 'all') {
+    params.set('category', category);
   }
 
-  const data = await res.json();
-  
-  return (data.items ?? []).map((item, idx) => ({
-    id: `${query}-${idx}`,
-    title: item.title,
-    image: item.link,
-    thumbnail: item.image?.thumbnailLink,
+  const carsRes = await fetch(`${API_URL}/cars?${params.toString()}`);
+  if (!carsRes.ok) {
+    throw new Error('Failed to load cars from json-server');
+  }
+
+  const paginated = await carsRes.json();
+  const pageCars = paginated.data || [];
+  const resolvedImages = await Promise.all(pageCars.map((car) => resolveWikiImage(car)));
+
+  const items = pageCars.map((car, index) => ({
+    ...car,
+    image: resolvedImages[index],
   }));
+
+  const result = {
+    items,
+    totalItems: paginated.items ?? items.length,
+    totalPages: paginated.pages ?? 1,
+    currentPage: page,
+  };
+
+  pageCache.set(cacheKey, result);
+  return result;
+}
+
+export async function getCarById(carId) {
+  const [carRes, bookingsRes, reviewsRes] = await Promise.all([
+    fetch(`${API_URL}/cars/${carId}`),
+    fetch(`${API_URL}/bookings?carId=${encodeURIComponent(carId)}`),
+    fetch(`${API_URL}/reviews?carId=${encodeURIComponent(carId)}`),
+  ]);
+
+  if (!carRes.ok) {
+    throw new Error('Car isnt found');
+  }
+
+  const [car, bookings, reviews] = await Promise.all([
+    carRes.json(),
+    bookingsRes.ok ? bookingsRes.json() : [],
+    reviewsRes.ok ? reviewsRes.json() : [],
+  ]);
+
+  const image = await resolveWikiImage(car);
+  const avgRating = reviews.length
+    ? Number(
+        (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1)
+      )
+    : null;
+
+  return {
+    ...car,
+    image,
+    bookings,
+    reviews,
+    reviewsCount: reviews.length,
+    rating: avgRating,
+  };
+}
+
+export async function createBooking(bookingData) {
+  const res = await fetch(`${API_URL}/bookings`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      ...bookingData,
+      status: 'confirmed',
+    }),
+  });
+
+  if (!res.ok) {
+    throw new Error('Couldnt save booking');
+  }
+
+  return res.json();
+}
+
+export async function createReview(reviewData) {
+  const res = await fetch(`${API_URL}/reviews`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      ...reviewData,
+      createdAt: new Date().toISOString().split('T')[0],
+    }),
+  });
+
+  if (!res.ok) {
+    throw new Error('Couldnt save review');
+  }
+
+  return res.json();
 }

@@ -5,11 +5,22 @@ export function CarCard({ item }) {
   return (
     <div className={styles.card}>
       <div className={styles.imageWrapper}>
-        <img src={item.image} alt={item.name} className={styles.carImage} />
+        <img
+          src={item.image}
+          alt={`${item.make} ${item.model}`}
+          className={styles.carImage}
+        />
+        {item.category && (
+          <span className={styles.badge}>{item.category}</span>
+        )}
       </div>
 
+      {item.category && (
+          <span className={styles.badge}>{item.category}</span>
+      )}
+
       <div className={styles.body}>
-        <h3 className={styles.carName}>{item.name}</h3>
+        <h3 className={styles.carName}>{item.make} {item.model}</h3>
         <p className={styles.carYear}>{item.year}</p>
 
         <p className={styles.cancellation}>
@@ -18,6 +29,7 @@ export function CarCard({ item }) {
 
         <div className={styles.specs}>
           <span>{item.seats ?? 5} Seats</span>
+
           <span>{item.doors ?? 4} Doors</span>
           <span>{item.type}</span>
         </div>

@@ -1,4 +1,5 @@
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -18,13 +19,13 @@
 }
 
 .imageWrapper {
+  position: relative;
   width: 100%;
-  height: 185px;
-  flex-shrink: 0; 
+  height: 210px;
+  flex-shrink: 0;
   background-color: #f8fafc;
   overflow: hidden;
 }
-
 .carImage {
   width: 100%;
   height: 100%;
@@ -38,6 +39,20 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
+}
+
+.badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background-color: rgba(31, 36, 40, 0.85);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 4px;
 }
 
 .carName {

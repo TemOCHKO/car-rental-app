@@ -1,7 +1,6 @@
 import { Outlet } from 'react-router-dom';
 import { Header } from '../Header/Header';
 import { Sidebar } from '../Sidebar/Sidebar';
-import { Breadcrumbs } from '../Breadcrumbs/Breadcrumbs';
 import { Footer } from '../Footer/Footer';
 import styles from './Layout.module.scss';
 
@@ -14,7 +13,6 @@ export function Layout() {
         <Sidebar />
 
         <div className={styles.rightColumn}>
-          <Breadcrumbs />
           
           <main className={styles.contentArea}>
             <Outlet />

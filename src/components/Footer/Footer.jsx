@@ -24,7 +24,7 @@ export function Footer() {
 
         L.marker(OFFICE_COORDS)
         .addTo(map)
-        .bindPopup('<strong>RentIt Kyiv Office</strong><br/>Khreshchatyk St, 22')
+        .bindPopup('RentIt Kyiv Office')
         .openPopup();
 
         return () => {
@@ -46,7 +46,7 @@ export function Footer() {
             <div className={styles.infoGrid}>
                 <div className={styles.infoBox}>
                     <h3>ADDRESS:</h3>
-                    <p>Khreshchatyk St, 22</p>
+                    <p>Pidorska St, 67</p>
                     <p>Kyiv, Ukraine, 01001</p>
                 </div>
 

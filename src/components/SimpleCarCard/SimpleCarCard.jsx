@@ -19,7 +19,7 @@ export function SimpleCarCard({car}) {
                 <div className={styles.cardBody}>
                 <div className={styles.titleRow}>
                     <h3 className={styles.carTitle}>
-                    {car.name} {car.model}
+                    {car.make} {car.model}
                     </h3>
                 </div>
 
