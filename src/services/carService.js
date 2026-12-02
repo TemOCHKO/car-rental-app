@@ -132,3 +132,31 @@ export async function getRandomCars(count = 6, type = null) {
     .slice(0, count)
     .map((c) => ({ ...c, pricePerDay: 30 + Math.floor(Math.random() * 70) })); // mock price
 }
+
+const GOOGLE_API_KEY = import.meta.env.VITE_GOOGLE_API_KEY;
+const GOOGLE_CX = import.meta.env.VITE_GOOGLE_CX;
+
+export async function getGoogleImages(query, count = 7) {
+  const params = new URLSearchParams({
+    key: GOOGLE_API_KEY,
+    cx: GOOGLE_CX,
+    q: query,
+    searchType: "image",
+    num: Math.min(count, 7),
+    imgType: "photo",
+  });
+
+  const res = await fetch(`https://www.googleapis.com/customsearch/v1?${params}`);
+  if (!res.ok) {
+     throw new Error(`Google Search HTTP ${res.status}`);
+  }
+
+  const data = await res.json();
+  
+  return (data.items ?? []).map((item, idx) => ({
+    id: `${query}-${idx}`,
+    title: item.title,
+    image: item.link,
+    thumbnail: item.image?.thumbnailLink,
+  }));
+}

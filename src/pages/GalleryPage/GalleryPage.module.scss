@@ -1,0 +1,29 @@
+.galleryContainer {
+    display: grid;
+    grid-template-columns: 1fr 2fr; 
+    align-items: center;
+    
+    gap: 32px;
+    padding: 40px;
+    min-height: 100%;
+    background-color: #f8f9fa;
+
+    @media (max-width: 900px) {
+        grid-template-columns: 1fr;
+        align-items: flex-start; // Prevents heading from clipping above the viewport
+        padding: 24px;
+    }
+}
+
+.leftColumn {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start; // Prevents the pill button from stretching full-width
+    text-align: left;  
+}
+
+.rightColumn {
+    min-width: 0;
+    overflow: hidden;
+}
