@@ -27,7 +27,7 @@ $margin-def: 2em;
     transition: color 0.2s ease;
     &:hover,
     &:global(.active) {
-      color: #38bdf8;
+      color: #ff5757;
     }
 }
 
@@ -35,6 +35,11 @@ $margin-def: 2em;
     font-size: 50px;
     font-weight: 750;
     text-decoration: none;
-    text-shadow:  -2px -1px #38bdf8, 2px 1px black; 
+    text-shadow:  -2px -1px #ff5757, 2px 1px black; 
     color: white;
+
+    &:hover {
+        cursor: pointer;
+        text-shadow: -3px -1px #f25b50, 3px 1px black; 
+    }
 }

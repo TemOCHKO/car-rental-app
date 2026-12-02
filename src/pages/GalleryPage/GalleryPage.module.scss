@@ -17,11 +17,14 @@
 .leftColumn {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: flex-start; // Prevents the pill button from stretching full-width
+    //justify-content: center;
+    align-items: flex-start;
     text-align: left;  
 }
 
 .rightColumn {
-    
+    margin-top: 0px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
