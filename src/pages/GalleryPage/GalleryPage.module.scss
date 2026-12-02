@@ -1,16 +1,15 @@
 .galleryContainer {
     display: grid;
-    grid-template-columns: 1fr 2fr; 
+    grid-template-columns: 1fr 2fr;
     align-items: center;
-    
     gap: 32px;
     padding: 40px;
-    min-height: 100%;
-    background-color: #f8f9fa;
+    flex: 1;
+    width: 100%;
 
     @media (max-width: 900px) {
         grid-template-columns: 1fr;
-        align-items: flex-start; // Prevents heading from clipping above the viewport
+        align-items: start;
         padding: 24px;
     }
 }
@@ -24,6 +23,5 @@
 }
 
 .rightColumn {
-    min-width: 0;
-    overflow: hidden;
+    
 }

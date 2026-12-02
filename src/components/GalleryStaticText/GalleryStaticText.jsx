@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import styles from './GalleryStaticText.module.scss';
 
 export function GalleryStaticText() {
-
     return (
         <>
             <h1 className={styles.galleryTitle}>Experience driving like you should!</h1>

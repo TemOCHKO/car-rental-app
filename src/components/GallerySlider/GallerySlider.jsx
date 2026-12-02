@@ -22,7 +22,9 @@ export function GallerySlider() {
           setSlides(photos);
         }
       } finally {
-        if (active) setLoading(false);
+        if (active) {
+           setLoading(false);
+        }
       }
     }
 
