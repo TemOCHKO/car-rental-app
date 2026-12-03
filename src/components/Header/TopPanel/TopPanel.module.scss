@@ -45,8 +45,7 @@ $margin-def: 2em;
         color: #1e293b;
     }
 
-    &:hover,
-    &:global(.active) {
+    &:hover {
         color: #ff5757;
     }
 }

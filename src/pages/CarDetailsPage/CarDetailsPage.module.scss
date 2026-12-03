@@ -1,0 +1,228 @@
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 24px 60px;
+  color: #1e293b;
+}
+
+.backLink {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: #4b5563;
+  text-decoration: none;
+  font-weight: 600;
+
+  &:hover {
+    color: #ff5757;
+  }
+}
+
+.mainGrid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+
+  @media (max-width: 820px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.photo {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.badge {
+  display: inline-block;
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.details h1 {
+  margin: 10px 0 6px;
+  font-size: 1.5rem;
+}
+
+.price {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ff5757;
+
+  span {
+    font-size: 0.9rem;
+    color: #64748b;
+    font-weight: 400;
+  }
+}
+
+.specs {
+  margin: 0;
+  color: #4b5563;
+  font-size: 0.92rem;
+}
+
+.availability {
+  margin: 12px 0 16px;
+  padding: 12px;
+  background: #f8fafc;
+  border-radius: 8px;
+  font-size: 0.88rem;
+
+  ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+    color: #b91c1c;
+  }
+}
+
+.freeText {
+  margin: 4px 0 0;
+  color: #16a34a;
+}
+
+.form,
+.reviewForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #4b5563;
+  }
+
+  input,
+  select,
+  textarea {
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 0.92rem;
+  }
+
+  button {
+    padding: 11px;
+    border: none;
+    border-radius: 6px;
+    background: #ff5757;
+    color: #ffffff;
+    font-weight: 700;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: #e64848;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.total {
+  margin: 2px 0;
+  font-size: 0.95rem;
+}
+
+.errorText {
+  margin: 0;
+  color: #dc2626;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.successText {
+  margin: 0;
+  color: #16a34a;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.reviewsSection {
+  margin-top: 36px;
+
+  h2 {
+    margin-bottom: 16px;
+  }
+}
+
+.reviewForm {
+  max-width: 520px;
+  margin-bottom: 24px;
+}
+
+.reviewList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reviewItem {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 14px 16px;
+
+  p {
+    margin: 6px 0 0;
+    color: #334155;
+  }
+}
+
+.reviewTop {
+  display: flex;
+  justify-content: space-between;
+
+  span {
+    color: #f59e0b;
+  }
+}
+
+.status {
+  padding: 40px;
+  text-align: center;
+  color: #64748b;
+}
+
+.dateInput {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+:global(.react-datepicker-wrapper) {
+    width: 100%;
+}
+
+:global(.react-datepicker__day--selected),
+:global(.react-datepicker__day--in-range),
+:global(.react-datepicker__day--in-selecting-range) {
+    background-color: #ff5757 !important;
+    color: #ffffff !important;
+}
+
+:global(.react-datepicker__day--disabled) {
+    color: #cbd5e1 !important;
+    text-decoration: line-through;
+}

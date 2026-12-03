@@ -651,7 +651,57 @@
       "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Mazda_Roadster_%28MX-5%29_by_Negawa_Bridge_%28cropped%29.jpg/330px-Mazda_Roadster_%28MX-5%29_by_Negawa_Bridge_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     }
   ],
-  "bookings": [],
-  "reviews": [],
+  "bookings": [
+    {
+      "carId": "car-2",
+      "customerName": "Artem",
+      "customerPhone": "023948923434",
+      "startDate": "2026-12-17",
+      "endDate": "2027-01-07",
+      "totalPrice": 704,
+      "status": "confirmed",
+      "id": "QipCPdei6zE"
+    },
+    {
+      "carId": "car-2",
+      "customerName": "dscdc",
+      "customerPhone": "dcsdcs",
+      "startDate": "2026-12-04",
+      "endDate": "2027-01-08",
+      "totalPrice": 1152,
+      "status": "confirmed",
+      "id": "9DoN_RpIuG8"
+    },
+    {
+      "carId": "car-2",
+      "customerName": "IHIHa",
+      "customerPhone": "89218092",
+      "startDate": "2026-12-03",
+      "endDate": "2026-12-03",
+      "totalPrice": 32,
+      "status": "confirmed",
+      "id": "Elkksdj3kIM"
+    },
+    {
+      "carId": "car-3",
+      "customerName": "Vova",
+      "customerPhone": "1283183929",
+      "startDate": "2026-12-03",
+      "endDate": "2026-12-18",
+      "totalPrice": 1120,
+      "status": "confirmed",
+      "id": "AOUIn8nqw3s"
+    }
+  ],
+  "reviews": [
+    {
+      "carId": "car-2",
+      "author": "Vova",
+      "rating": 3,
+      "comment": "Meh car",
+      "createdAt": "2026-12-03",
+      "id": "-0YPchtXZJM"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }

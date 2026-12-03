@@ -1,73 +1,73 @@
 .catalogue {
-  background-color: #f8f9fa;
-  padding: 28px 36px;
-  min-height: 100%;
+    background-color: #f8f9fa;
+    padding: 28px 36px;
+    min-height: 100%;
 }
 
 .status {
-  padding: 24px;
-  color: #1f2937;
+    padding: 24px;
+    color: #1f2937;
 }
 
 .section {
-  margin-bottom: 40px;
+    margin-bottom: 40px;
 }
 
 .sectionHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
 
-  h2 {
-    margin: 0;
-    font-size: 1.45rem;
-    font-weight: 700;
-    color: #222222;
+    h2 {
+        margin: 0;
+        font-size: 1.45rem;
+        font-weight: 700;
+        color: #222222;
 
-    span {
-      font-size: 1rem;
-      font-weight: 500;
-      color: #d9534f;
+        span {
+        font-size: 1rem;
+        font-weight: 500;
+        color: #d9534f;
+        }
     }
-  }
 }
 
 .arrows {
-  display: flex;
-  gap: 4px;
+    display: flex;
+    gap: 4px;
 
-  button {
-    width: 30px;
-    height: 30px;
-    border: 1px solid #e5e7eb;
-    background-color: #ffffff;
-    color: #9ca3af;
-    cursor: pointer;
-    border-radius: 3px;
+    button {
+        width: 30px;
+        height: 30px;
+        border: 1px solid #e5e7eb;
+        background-color: #ffffff;
+        color: #9ca3af;
+        cursor: pointer;
+        border-radius: 3px;
 
-    &.activeArrow,
-    &:hover {
-      background-color: #1f2937;
-      color: #ffffff;
-      border-color: #1f2937;
+        &.activeArrow,
+        &:hover {
+        background-color: #1f2937;
+        color: #ffffff;
+        border-color: #1f2937;
+        }
     }
-  }
 }
 
 .grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr); 
-  gap: 24px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
 
-  @media (max-width: 1024px) {
-    grid-template-columns: repeat(2, 1fr);
-  }
+    @media (max-width: 1024px) {
+        grid-template-columns: repeat(2, 1fr);
+    }
 
-  @media (max-width: 640px) {
-    grid-template-columns: 1fr;
-  }
+    @media (max-width: 640px) {
+        grid-template-columns: 1fr;
+    }
 }

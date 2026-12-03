@@ -90,9 +90,9 @@
 }
 
 .priceBlock {
-display: flex;
-align-items: baseline;
-gap: 4px;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
 }
 
 .price {
@@ -113,7 +113,7 @@ gap: 4px;
     text-decoration: none;
     transition: color 0.2s ease;
 
-&:hover {
-    color: #d92626;
-}
+    &:hover {
+        color: #d92626;
+    }
 }
