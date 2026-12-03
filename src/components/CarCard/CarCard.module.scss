@@ -1,0 +1,119 @@
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    background-color: #ffffff;
+    border-radius: 6px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    text-align: left;
+    color: #1f2937;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+        transform: translateY(-3px);
+    }
+}
+
+.imageWrapper {
+    position: relative;
+    width: 100%;
+    height: 210px;
+    flex-shrink: 0;
+    background-color: #f8fafc;
+    overflow: hidden;
+}
+.carImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.body {
+    flex: 1; 
+    padding: 16px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background-color: rgba(31, 36, 40, 0.85);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+.carName {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #163a70;
+}
+
+.carYear {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #9ca3af;
+}
+
+.specs {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0 14px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.85rem;
+    color: #4b5563;
+    white-space: nowrap;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto; 
+    padding-top: 10px;
+}
+
+.price {
+    white-space: nowrap;
+
+    strong {
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: #163a70;
+    }
+
+    span {
+        font-size: 0.82rem;
+        color: #9ca3af;
+    }
+}
+
+.rentBtn {
+    background-color: #0b2c5f;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 9px 18px;
+    border-radius: 3px;
+    white-space: nowrap; 
+    transition: background-color 0.2s ease;
+
+    &:hover {
+        background-color: #d92b2b;
+    }
+}

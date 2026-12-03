@@ -1,0 +1,96 @@
+.toolbar {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding: 14px 18px;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+
+.leftControls,
+.sortGroup {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.select {
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background-color: #f8fafc;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: #1e293b;
+    cursor: pointer;
+
+    &:focus {
+        outline: none;
+        border-color: #ff5757;
+    }
+}
+
+.sortLabel {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #64748b;
+    margin-right: 2px;
+}
+
+.sortBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #334155;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+
+    &:hover {
+        border-color: #ff5757;
+        color: #ff5757;
+    }
+}
+
+.activeSort {
+    background-color: #ff5757;
+    border-color: #ff5757;
+    color: #ffffff;
+
+    &:hover {
+        background-color: #e64848;
+        color: #ffffff;
+    }
+}
+
+.arrow {
+    font-size: 0.85rem;
+    line-height: 1;
+}
+
+.resetBtn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    background-color: #f1f5f9;
+    color: #475569;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+        background-color: #e2e8f0;
+        color: #0f172a;
+    }
+}

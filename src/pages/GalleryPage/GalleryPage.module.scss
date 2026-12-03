@@ -1,0 +1,30 @@
+.galleryContainer {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    align-items: center;
+    gap: 32px;
+    padding: 40px;
+    flex: 1;
+    width: 100%;
+
+    @media (max-width: 900px) {
+        grid-template-columns: 1fr;
+        align-items: start;
+        padding: 24px;
+    }
+}
+
+.leftColumn {
+    display: flex;
+    flex-direction: column;
+    //justify-content: center;
+    align-items: flex-start;
+    text-align: left;  
+}
+
+.rightColumn {
+    margin-top: 0px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}

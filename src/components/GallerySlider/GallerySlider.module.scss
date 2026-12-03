@@ -1,0 +1,132 @@
+.sliderWrapper {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(1fr, 2fr); 
+    gap: 24px;
+
+    @media (max-width: 640px) {
+      grid-template-columns: 1fr;
+    align-items: flex-start; 
+    padding: 24px;
+    }
+}
+
+.viewport {
+
+    width: 100%;
+    overflow: hidden;
+}
+
+.track {
+    display: flex;
+    gap: 20px; 
+    transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+    will-change: transform;
+}
+
+.card {
+    position: relative;
+    flex: 0 0 300px; 
+    width: 300px;
+    height: 300px;  
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+
+    &:hover .bgImage {
+      transform: scale(1.05);
+    }
+}
+
+.bgImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    object-position: center;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.7) 0%,
+      rgba(0, 0, 0, 0.15) 45%,
+      transparent 100%
+    );
+    pointer-events: none;
+}
+
+.cardInfo {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    right: 16px;
+    text-align: left;
+    color: #ffffff;
+}
+
+.title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.controlsBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: #334155;
+}
+
+.counter {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: #1e293b;
+
+    span {
+      color: #94a3b8;
+      margin: 0 4px;
+    }
+}
+
+.arrows {
+    display: flex;
+    gap: 10px;
+}
+
+.circleBtn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid #cbd5e1;
+    background: transparent;
+    color: #1e293b;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+
+    &:hover:not(:disabled) {
+      background-color: #1e293b;
+      border-color: #1e293b;
+      color: #ffffff;
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+}

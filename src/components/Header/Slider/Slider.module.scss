@@ -1,0 +1,82 @@
+$maximum-height: 300px;
+
+.slider {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: $maximum-height;
+    padding: 10px 16px;
+    gap: 10px;
+    overflow: hidden;
+    background-color: #f8f9fa;
+}
+
+.slide {
+    position: relative;
+    flex: 1;
+    min-width: 0; 
+    height: 100%;
+    border-radius: 16px;
+    color: #ffffff;
+    cursor: pointer;
+    user-select: none;
+    overflow: hidden; 
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.15) 100%);
+        border-radius: inherit;
+        pointer-events: none;
+    }
+
+    h1 {
+        position: absolute;
+        bottom: 18px;
+        left: 20px;
+        z-index: 2;
+        margin: 0;
+        font-size: 1.35rem;
+        font-weight: 600;
+        white-space: nowrap;
+        opacity: 0;
+        visibility: hidden;
+        clip-path: circle(0% at 0% 50%);
+        transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    &.active {
+        h1 {
+        opacity: 1;
+        visibility: visible;
+        clip-path: circle(200% at 0% 30%);
+        transition: opacity 0.4s ease 0.2s, clip-path 1.8s ease-in-out;
+        }
+    }
+
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 50%;
+        border-radius: inherit;
+    }
+
+    &:nth-child(2) img {
+        object-position: 80% 50%;
+    }
+}
+
+@media (max-width: 660px) {
+    .slider {
+        height: 180px;
+    }
+
+    .slide h1 {
+        font-size: 1rem;
+        bottom: 10px;
+        left: 14px;
+    }
+}
