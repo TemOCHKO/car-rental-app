@@ -43,7 +43,7 @@ async function resolveWikiImage(car) {
         return fastUrl;
       }
     } catch {
-      // try next candidate
+      
     }
   }
 
@@ -51,8 +51,15 @@ async function resolveWikiImage(car) {
   return FALLBACK_CAR_IMAGE;
 }
 
-export async function getCars({ page = 1, count = 6, category = 'all' } = {}) {
-  const cacheKey = `${page}:${count}:${category}`;
+export async function getCars({
+  page = 1,
+  count = 6,
+  category = 'all',
+  fuel = 'all',
+  transmission = 'all',
+  sortBy = 'default',
+} = {}) {
+  const cacheKey = `${page}:${count}:${category}:${fuel}:${transmission}:${sortBy}`;
   if (pageCache.has(cacheKey)) {
     return pageCache.get(cacheKey);
   }
@@ -62,16 +69,26 @@ export async function getCars({ page = 1, count = 6, category = 'all' } = {}) {
     _per_page: String(count),
   });
 
-  if (category && category !== 'all') {
-    params.set('category', category);
+  if (category && category !== 'all') params.set('category', category);
+  if (fuel && fuel !== 'all') params.set('fuel', fuel);
+  if (transmission && transmission !== 'all') params.set('transmission', transmission);
+
+  const sortMap = {
+    'price-asc': 'pricePerDay',
+    'price-desc': '-pricePerDay',
+    'year-asc': 'year',
+    'year-desc': '-year',
+    'name-asc': 'make',
+    'name-desc': '-make',
+  };
+  if (sortMap[sortBy]) {
+    params.set('_sort', sortMap[sortBy]);
   }
 
-  const carsRes = await fetch(`${API_URL}/cars?${params.toString()}`);
-  if (!carsRes.ok) {
-    throw new Error('Failed to load cars from json-server');
-  }
+  const res = await fetch(`${API_URL}/cars?${params.toString()}`);
+  if (!res.ok) throw new Error('Failed to load cars from json-server');
 
-  const paginated = await carsRes.json();
+  const paginated = await res.json();
   const pageCars = paginated.data || [];
   const resolvedImages = await Promise.all(pageCars.map((car) => resolveWikiImage(car)));
 

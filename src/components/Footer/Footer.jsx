@@ -3,7 +3,6 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import styles from './Footer.module.scss';
 
-
 const OFFICE_COORDS = [50.35, 30.28];
 
 export function Footer() {

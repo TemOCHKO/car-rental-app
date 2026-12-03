@@ -9,11 +9,11 @@ import keysImg from "../../../assets/keys.jpg";
 import supportImg from "../../../assets/support.jpg";
 
 const sliderData = [
-  { id: 1, title: "Over 120 Modern Vehicles Ready to Drive", imgSrc: carsImg }, 
-  { id: 2, title: "Trusted by Over 10,000 Drivers Last Year", imgSrc: trustImg }, 
-  { id: 3, title: "Comprehensive CASCO & OSAGO Included", imgSrc: cascoImg }, 
-  { id: 4, title: "Keys in Your Hand in 15 Minutes", imgSrc: keysImg }, 
-  { id: 5, title: "24/7 Support Wherever the Road Takes You", imgSrc: supportImg }, 
+    { id: 1, title: "Over 120 Modern Vehicles Ready to Drive", imgSrc: carsImg }, 
+    { id: 2, title: "Trusted by Over 10,000 Drivers Last Year", imgSrc: trustImg }, 
+    { id: 3, title: "Comprehensive CASCO & OSAGO Included", imgSrc: cascoImg }, 
+    { id: 4, title: "Keys in Your Hand in 15 Minutes", imgSrc: keysImg }, 
+    { id: 5, title: "24/7 Support Wherever the Road Takes You", imgSrc: supportImg }, 
 ]; 
 
 export function Slider() {

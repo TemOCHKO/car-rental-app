@@ -6,12 +6,13 @@
 
     @media (max-width: 640px) {
       grid-template-columns: 1fr;
-    align-items: flex-start; // Prevents heading from clipping above the viewport
+    align-items: flex-start; 
     padding: 24px;
     }
 }
 
 .viewport {
+
     width: 100%;
     overflow: hidden;
 }

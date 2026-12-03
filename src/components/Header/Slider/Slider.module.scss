@@ -3,13 +3,12 @@ $maximum-height: 300px;
 .slider {
   display: flex;
   flex-direction: row;
-  width: 97%;
+  width: 100%;
   height: $maximum-height;
   padding: 10px 16px;
   gap: 10px;
   overflow: hidden;
-    background-color: #f8f9fa;
-
+  background-color: #f8f9fa;
 }
 
 .slide {
@@ -40,7 +39,7 @@ $maximum-height: 300px;
     margin: 0;
     font-size: 1.35rem;
     font-weight: 600;
-    white-space: nowrap; // Keeps title on one clean line
+    white-space: nowrap;
     opacity: 0;
     visibility: hidden;
     clip-path: circle(0% at 0% 50%);
