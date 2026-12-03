@@ -691,6 +691,16 @@
       "totalPrice": 1120,
       "status": "confirmed",
       "id": "AOUIn8nqw3s"
+    },
+    {
+      "carId": "car-3",
+      "customerName": "Alex",
+      "customerPhone": "812080120",
+      "startDate": "2026-12-22",
+      "endDate": "2027-02-23",
+      "totalPrice": 4480,
+      "status": "confirmed",
+      "id": "33PwumVSdAY"
     }
   ],
   "reviews": [
@@ -701,6 +711,14 @@
       "comment": "Meh car",
       "createdAt": "2026-12-03",
       "id": "-0YPchtXZJM"
+    },
+    {
+      "carId": "car-3",
+      "author": "Ivan",
+      "rating": 1,
+      "comment": "The interior wasnt exactly clean",
+      "createdAt": "2026-12-03",
+      "id": "lYjTSXHvsyY"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

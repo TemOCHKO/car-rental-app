@@ -113,7 +113,7 @@ export function CarDetailsPage() {
             setEndDate(null);
             setCustomerName('');
             setCustomerPhone('');
-            setMessage('Booked! Dates are reserved.');
+            setMessage('Booked! Dates are reserved for you!.');
         } catch (err) {
             setMessage(err.message);
         } finally {
@@ -266,7 +266,7 @@ export function CarDetailsPage() {
                 <div className={styles.reviewList}>
                     {(car.reviews || []).length === 0 ? (
                         <p className={styles.emptyReviews}>No reviews yet.</p>
-                    ) : (
+                        ) : (
                         car.reviews.map((r) => (
                             <div key={r.id} className={styles.reviewItem}>
                                 <div className={styles.reviewTop}>

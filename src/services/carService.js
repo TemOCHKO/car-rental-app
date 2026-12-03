@@ -12,6 +12,7 @@ function optimizeWikiThumb(url) {
 async function resolveWikiImage(car) {
         if (car.image) 
             return car.image;
+        /*
         if (imageCache.has(car.id))
             return imageCache.get(car.id);
 
@@ -48,6 +49,7 @@ async function resolveWikiImage(car) {
 
     imageCache.set(car.id, FALLBACK_CAR_IMAGE);
     return FALLBACK_CAR_IMAGE;
+    */
 }
 
 export async function getCars({page = 1, count = 6, category = 'all', fuel = 'all', transmission = 'all', sortBy = 'default',} = {}) {

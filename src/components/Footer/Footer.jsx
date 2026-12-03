@@ -63,7 +63,7 @@ export function Footer() {
 
                 <div className={styles.infoBox}>
                     <p className={styles.contactCopy}>
-                        Available daily 08:00 - 22:00. 24/7 pickup at Boryspil &amp; Zhuliany airports.
+                        Available daily 08:00 - 22:00. 24/7 pickup at all Kyiv railroad stationns.
                     </p>
                     <div className={styles.socials}>
                     <a href="#telegram" aria-label="Telegram">TG</a>
